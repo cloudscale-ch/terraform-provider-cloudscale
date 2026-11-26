@@ -43,7 +43,7 @@ func testSweepRouters(region string) error {
 
 			// Extra routes must be deleted before interfaces and the router.
 			for _, er := range r.ExtraRoutes {
-				if err := client.Routers.RemoveRouterExtraRoute(context.Background(), r.UUID, er.UUID); err != nil {
+				if err := client.Routers.DeleteExtraRoute(context.Background(), r.UUID, er.UUID); err != nil {
 					errs = append(errs, err)
 				}
 			}
