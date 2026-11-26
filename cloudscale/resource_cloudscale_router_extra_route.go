@@ -91,12 +91,12 @@ func createRouterExtraRoute(ctx context.Context, d *schema.ResourceData, meta an
 
 	routerUUID := d.Get("router_uuid").(string)
 
-	req := cloudscale.AddRouterExtraRouteRequest{
+	req := cloudscale.CreateExtraRouteRequest{
 		Destination: d.Get("destination").(string),
 		NextHop:     d.Get("next_hop").(string),
 	}
 
-	extraRoute, err := client.Routers.AddRouterExtraRoute(ctx, routerUUID, req)
+	extraRoute, err := client.Routers.CreateExtraRoute(ctx, routerUUID, req)
 	if err != nil {
 		return diag.FromErr(fmt.Errorf("error creating router extra route: %s", err))
 	}
@@ -136,5 +136,5 @@ func readRouterExtraRoute(ctx context.Context, rId RouterExtraRouteResourceIdent
 
 func deleteRouterExtraRoute(ctx context.Context, rId RouterExtraRouteResourceIdentifier, meta any) error {
 	client := meta.(*cloudscale.Client)
-	return client.Routers.RemoveRouterExtraRoute(ctx, rId.RouterId, rId.Id)
+	return client.Routers.DeleteExtraRoute(ctx, rId.RouterId, rId.Id)
 }
