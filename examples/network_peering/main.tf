@@ -18,7 +18,7 @@ terraform {
 }
 
 provider "cloudscale" {
-  token = "${var.cloudscale_api_token}"
+  token = var.cloudscale_api_token
 }
 
 variable "zone" {
@@ -103,8 +103,8 @@ resource "cloudscale_network" "net_a" {
 }
 
 resource "cloudscale_subnet" "subnet_a" {
-  network_uuid    = cloudscale_network.net_a.id
-  cidr            = "10.0.10.0/24"
+  network_uuid = cloudscale_network.net_a.id
+  cidr         = "10.0.10.0/24"
 }
 
 # Network B: 10.0.20.0/24
@@ -116,8 +116,8 @@ resource "cloudscale_network" "net_b" {
 }
 
 resource "cloudscale_subnet" "subnet_b" {
-  network_uuid    = cloudscale_network.net_b.id
-  cidr            = "10.0.20.0/24"
+  network_uuid = cloudscale_network.net_b.id
+  cidr         = "10.0.20.0/24"
 }
 
 # Peering network: 10.0.100.0/24
@@ -211,7 +211,7 @@ resource "cloudscale_server" "server_a" {
   flavor_slug    = "flex-4-1"
   image_slug     = var.server_image_slug
   volume_size_gb = 10
-  depends_on = [cloudscale_subnet.subnet_a]
+  depends_on     = [cloudscale_subnet.subnet_a]
 
   interfaces {
     type         = "private"
@@ -259,7 +259,7 @@ resource "cloudscale_server" "jump_host" {
   flavor_slug    = "flex-4-1"
   image_slug     = var.server_image_slug
   volume_size_gb = 10
-  depends_on = [cloudscale_subnet.subnet_a, cloudscale_subnet.subnet_b]
+  depends_on     = [cloudscale_subnet.subnet_a, cloudscale_subnet.subnet_b]
 
   interfaces {
     type         = "private"
@@ -303,9 +303,9 @@ output "server_b_private_address" {
 
 # Output: SSH command to connect directly to server a or b via jump host
 output "server_a_ssh_via_jump_host" {
-  value       = "ssh -J ${var.server_image_username}@${cloudscale_server.jump_host.public_ipv4_address} ${var.server_image_username}@${cloudscale_server.server_a.interfaces[0].addresses[0].address}"
+  value = "ssh -J ${var.server_image_username}@${cloudscale_server.jump_host.public_ipv4_address} ${var.server_image_username}@${cloudscale_server.server_a.interfaces[0].addresses[0].address}"
 }
 
 output "server_b_ssh_via_jump_host" {
-  value       = "ssh -J ${var.server_image_username}@${cloudscale_server.jump_host.public_ipv4_address} ${var.server_image_username}@${cloudscale_server.server_b.interfaces[0].addresses[0].address}"
+  value = "ssh -J ${var.server_image_username}@${cloudscale_server.jump_host.public_ipv4_address} ${var.server_image_username}@${cloudscale_server.server_b.interfaces[0].addresses[0].address}"
 }
