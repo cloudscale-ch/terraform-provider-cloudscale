@@ -51,7 +51,7 @@ variable "server_image_username" {
 
 locals {
   server_a_user_data = <<-EOT
-    #cloud-config
+#cloud-config
 write_files:
   - path: /etc/systemd/system/extra-route.service
     permissions: '0644'
