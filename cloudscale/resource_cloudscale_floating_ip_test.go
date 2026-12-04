@@ -264,7 +264,7 @@ func TestAccCloudscaleFloatingIP_import_basic(t *testing.T) {
 					testAccCheckCloudscaleFloatingIPExists("cloudscale_floating_ip.detached", &afterUpdate),
 					resource.TestCheckResourceAttr(
 						"cloudscale_floating_ip.detached", "reverse_ptr", "respect.my.authoritaaa"),
-					testAccCheckFloatingIPIsSame(t, &afterImport, &afterUpdate),
+					testAccCheckFloatingIPIsSame(&afterImport, &afterUpdate),
 				),
 			},
 		},
@@ -341,15 +341,14 @@ func testAccCheckCloudscaleFloatingIPDestroy(s *terraform.State) error {
 	return nil
 }
 
-func testAccCheckFloatingIPIsSame(t *testing.T,
+func testAccCheckFloatingIPIsSame(
 	before, after *cloudscale.FloatingIP) resource.TestCheckFunc {
-	return func(s *terraform.State) error {
-		if adr := before; adr == after {
-			t.Fatalf("Passed the same instance twice, address is equal=%v",
-				adr)
+	return func(_ *terraform.State) error {
+		if before == after {
+			return fmt.Errorf("passed the same instance twice, address is equal=%p", before)
 		}
 		if before.Network != after.Network {
-			t.Fatalf("Not expected a change of Network got=%s, expected=%s",
+			return fmt.Errorf("not expected a change of Network got=%s, expected=%s",
 				after.Network, before.Network)
 		}
 		return nil
