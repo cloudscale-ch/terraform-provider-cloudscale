@@ -39,7 +39,7 @@ resource "cloudscale_interface" "gw" {
 
 resource "cloudscale_router_extra_route" "peering_route" {
   depends_on = [cloudscale_interface.gw]
-  
+
   router_uuid = cloudscale_router.gw.id
   destination = "198.51.100.0/24"
   next_hop    = "10.11.12.1"
