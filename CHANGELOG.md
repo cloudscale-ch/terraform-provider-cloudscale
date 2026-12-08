@@ -1,6 +1,8 @@
-## Unreleased
+## 5.4.0
 * Add cloudscale_router_extra_route resource.
 * Add `extra_routes` attribute to cloudscale_router resource and data source.
+* Update go dependencies. 
+* Update CI/CD dependencies.
 
 ## 5.3.0
 * Add update support to cloudscale_router resource.
